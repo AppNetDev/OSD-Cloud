@@ -127,7 +127,6 @@ function step-phase-action {
         # Add parameters that match the "parameters" object in the JSON step
     )
     #=================================================
-    $Message = "[$(Get-Date -format s)] [$($MyInvocation.MyCommand.Name)] Start"
     Write-Verbose -Message $Message; Write-Debug -Message $Message
     $Step = $global:OSDCloudCurrentStep
     #=================================================
@@ -136,12 +135,11 @@ function step-phase-action {
     # Implementation here.
     # Read context from $global:OSDCloudWorkflowInvoke (architecture, paths, OS object, etc.)
     # Read deployment config from $global:OSDCloudDeploy
-    # Read device info from $global:OSDCloudDevice
+    # Read device info from $global:OSDCoreDevice
 
     #endregion
     #=================================================
-    $Message = "[$(Get-Date -format s)] [$($MyInvocation.MyCommand.Name)] End"
-    Write-Verbose -Message $Message; Write-Debug -Message $Message
+    Write-Verbose -Message "[$(Get-Date -format s)] [$($MyInvocation.MyCommand.Name)] End"
     #=================================================
 }
 ```
@@ -158,8 +156,8 @@ Each channel provides OS picker configuration per architecture.
 ```json
 {
   "OperatingSystem": {
-    "default": "Windows 11 25H2",
-    "values": ["Windows 11 25H2", "Windows 11 24H2", "Windows 11 23H2"]
+    "default": "Windows 11 26H2",
+    "values": ["Windows 11 26H2", "Windows 11 25H2", "Windows 11 24H2", "Windows 11 23H2"]
   },
   "OSActivation": {
     "default": "Retail",
